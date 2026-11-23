@@ -3,175 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Конструктор промпта — тренажёр онбординга</title>
+<title>Практикум по агентному кодингу</title>
 <style>
-  :root{
-    --bg:#05061C; --panel:rgba(12,18,52,.55); --line:rgba(140,181,255,.35);
-    --accent:#2E7AFF; --soft:#8CB5FF; --ink:#FFFFFF; --sec:rgba(233,238,255,.78);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Manrope,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;
-       background:radial-gradient(1200px 600px at 80% -10%,#101a4d 0%,var(--bg) 55%),
-                  radial-gradient(900px 500px at -10% 110%,#0b1240 0%,var(--bg) 60%);
-       color:var(--ink);min-height:100vh;padding:32px 20px 60px}
-  .wrap{max-width:880px;margin:0 auto}
-  h1{font-size:24px;font-weight:800;letter-spacing:-.3px}
-  .sub{color:var(--sec);font-size:14px;margin:6px 0 24px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
-        padding:22px 22px 18px;margin-bottom:18px}
-  label{display:block;font-size:12px;font-weight:700;color:var(--soft);
-        text-transform:uppercase;letter-spacing:.8px;margin:14px 0 6px}
-  label:first-of-type{margin-top:0}
-  input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
-        border-radius:8px;color:var(--ink);font:400 14px/1.45 inherit;padding:10px 12px;outline:none}
-  input:focus,textarea:focus{border-color:var(--accent)}
-  textarea{min-height:64px;resize:vertical}
-  .hint{font-size:12px;color:var(--sec);margin-top:4px}
-  pre{white-space:pre-wrap;word-break:break-word;background:rgba(3,5,20,.75);
-      border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px;
-      font:400 13px/1.55 "JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;
-      color:#E9EEFF;min-height:180px}
-  .slot{display:inline;border-radius:4px;padding:1px 4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .slot-role{color:#d8c2ff;background:rgba(164,111,255,.2);box-shadow:0 0 0 1px rgba(194,157,255,.2)}
-  .slot-process{color:#88e6ff;background:rgba(0,178,255,.17);box-shadow:0 0 0 1px rgba(91,211,255,.2)}
-  .slot-case{color:#ffe08a;background:rgba(255,190,46,.15);box-shadow:0 0 0 1px rgba(255,214,107,.2)}
-  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:11px;color:var(--sec)}
-  .legend span{border-radius:12px;padding:4px 8px;background:rgba(255,255,255,.05)}
-  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-  button{cursor:pointer;border:none;border-radius:9px;padding:11px 20px;font:700 14px inherit}
-  .primary{background:var(--accent);color:#fff}
-  .note{font-size:12px;color:var(--sec);margin-top:14px}
-  /* ворота по паролю */
-  #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;
-        justify-content:center;z-index:10}
-  #gate .card{width:320px;text-align:center}
-  #gate input{text-align:center;letter-spacing:2px;margin:10px 0}
-  .err{color:#ff8a9b;font-size:12px;min-height:16px}
-  .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
-  .game-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-        background:linear-gradient(145deg,#194aa8,#2e7aff 58%,#00b2ff);position:relative;
-        box-shadow:0 8px 24px rgba(46,122,255,.28),inset 0 0 0 1px rgba(255,255,255,.22)}
-  .game-logo::before{content:"";width:0;height:0;border-top:7px solid transparent;
-        border-bottom:7px solid transparent;border-left:11px solid #fff;margin-left:3px}
-  .game-logo::after{content:"GAME";position:absolute;left:45px;top:4px;color:#8CB5FF;
-        font:800 8px/1 Manrope,Inter,sans-serif;letter-spacing:1.4px}
-  .brand small{color:var(--sec);font-size:12px}
+:root{--bg:#05061c;--panel:rgba(12,18,52,.62);--line:rgba(140,181,255,.34);--accent:#2e7aff;--soft:#8cb5ff;--ink:#fff;--sec:rgba(233,238,255,.78);--warn:#ffb54a;--ok:#55d7b0}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#101a4d 0%,var(--bg) 55%),radial-gradient(900px 500px at -10% 110%,#0b1240 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;padding:32px 20px 60px}.wrap{max-width:980px;margin:auto}h1{font-size:clamp(24px,3vw,34px);font-weight:850;letter-spacing:-.5px}h2{font-size:20px;margin-bottom:8px}h3{font-size:15px;margin-bottom:8px}.sub{color:var(--sec);font-size:14px;line-height:1.55;margin:7px 0 22px;max-width:790px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;backdrop-filter:blur(12px)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.wide{grid-column:1/-1}label{display:block;font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.75px;margin:14px 0 6px}label:first-of-type{margin-top:0}input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:9px;color:var(--ink);font:400 14px/1.45 inherit;padding:11px 12px;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,122,255,.13)}textarea{min-height:72px;resize:vertical}.hint,.note{font-size:12px;line-height:1.5;color:var(--sec);margin-top:5px}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(3,5,20,.78);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:17px;font:400 12.5px/1.56 "JetBrains Mono",monospace;color:#e9eeff;min-height:180px;max-height:620px;overflow:auto}.slot{display:inline;border-radius:4px;padding:1px 4px;font-weight:750;box-decoration-break:clone;-webkit-box-decoration-break:clone}.slot-role,.slot-id{color:#d8c2ff;background:rgba(164,111,255,.2)}.slot-process,.slot-input{color:#88e6ff;background:rgba(0,178,255,.17)}.slot-case,.slot-output{color:#ffe08a;background:rgba(255,190,46,.15)}.slot-task{color:#a6f3cc;background:rgba(46,194,126,.16)}.slot-criteria{color:#ffb7c1;background:rgba(255,87,111,.14)}.slot-limits{color:#f0c9ff;background:rgba(202,103,255,.14)}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;font-size:11px;color:var(--sec)}.legend span{border-radius:12px;padding:4px 8px;background:rgba(255,255,255,.05)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}button,.button{cursor:pointer;border:0;border-radius:9px;padding:11px 19px;font:750 14px inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:var(--accent);color:#fff}.tabs{display:flex;gap:8px;padding:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:13px;margin-bottom:22px;width:max-content;max-width:100%}.tab{color:var(--sec);background:transparent;padding:10px 15px}.tab.active{background:var(--accent);color:#fff}.pane{display:none}.pane.active{display:block}
+.warning{display:grid;grid-template-columns:42px 1fr;gap:13px;background:linear-gradient(135deg,rgba(255,108,123,.18),rgba(255,181,74,.12));border:1px solid rgba(255,144,90,.55);border-radius:14px;padding:17px;margin-bottom:18px}.warning .icon{width:38px;height:38px;border-radius:11px;background:rgba(255,181,74,.16);display:grid;place-items:center;color:var(--warn);font-size:21px;font-weight:900}.warning b{display:block;color:#ffd298;margin-bottom:5px}.warning p{font-size:13px;line-height:1.55;color:#ffe7d0}.definition{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:var(--sec);font-size:12px}.flow span{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.flow i{font-style:normal;color:var(--soft)}.mini{border-left:3px solid var(--accent);padding:4px 0 4px 13px;color:var(--sec);font-size:13px;line-height:1.5}
+.steps{counter-reset:step;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.step{counter-increment:step;padding:14px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}.step:before{content:counter(step);display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(46,122,255,.2);color:var(--soft);font-weight:850;margin-bottom:9px}.step b{font-size:13px}.step p{font-size:12px;color:var(--sec);line-height:1.48;margin-top:4px}.checklist{list-style:none;display:grid;gap:8px;margin-top:10px}.checklist li{font-size:13px;color:var(--sec);line-height:1.45;padding-left:24px;position:relative}.checklist li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.source{padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.045);color:#fff;text-decoration:none;font-size:12px;line-height:1.4}.source span{display:block;color:var(--soft);font-weight:800;margin-bottom:3px}
+#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}#gate .card{width:330px;text-align:center}#gate input{text-align:center;letter-spacing:2px;margin:10px 0}.err{color:#ff8a9b;font-size:12px;min-height:16px}.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}.brand small{color:var(--sec);font-size:12px}.game-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#194aa8,#2e7aff 58%,#00b2ff);position:relative;box-shadow:0 8px 24px rgba(46,122,255,.28),inset 0 0 0 1px rgba(255,255,255,.22)}.game-logo:before{content:"";width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid #fff;margin-left:3px}.game-logo:after{content:"LAB";position:absolute;left:45px;top:4px;color:#8cb5ff;font:800 8px/1 sans-serif;letter-spacing:1.4px}
+@media(max-width:700px){body{padding:20px 12px 45px}.card{padding:17px}.grid,.definition,.steps,.sources{grid-template-columns:1fr}.wide{grid-column:auto}.tabs{width:100%}.tab{flex:1;padding:9px 8px;font-size:12px}.warning{grid-template-columns:34px 1fr}.warning .icon{width:32px;height:32px}pre{font-size:11.5px;max-height:520px}}
 </style>
 </head>
 <body>
-<div id="gate">
-  <div class="card">
-    <div class="brand" style="justify-content:center"><div class="game-logo" aria-label="Game Lab"></div></div>
-    <b>Материалы занятия</b>
-    <div class="sub" style="margin:8px 0 0">Введите пароль из презентации</div>
-    <input id="pass" type="password" autocomplete="off" placeholder="пароль">
-    <div class="err" id="err"></div>
-    <button class="primary" style="width:100%" onclick="unlock()">Открыть</button>
-  </div>
-</div>
-
+<div id="gate"><div class="card"><div class="brand" style="justify-content:center"><div class="game-logo"></div></div><b>Материалы занятия</b><div class="sub" style="margin:8px 0 0">Введите пароль из презентации</div><input id="pass" type="password" autocomplete="off" placeholder="пароль"><div class="err" id="err"></div><button class="primary" style="width:100%" onclick="unlock()">Открыть</button></div></div>
 <div class="wrap" id="app" style="display:none">
-  <div class="brand"><div class="game-logo" aria-label="Game Lab"></div><small>Агентный кодинг · практическое задание</small></div>
-  <h1>Конструктор промпта: тренажёр онбординга</h1>
-  <div class="sub">Заполните поля — получите готовый промт для агента в OpenCode. Дальше промт копируется в агента, игра дорабатывается вместе с ним.</div>
-
-  <div class="card">
-    <label>Роль сотрудника</label>
-    <input id="f-role" value="операционист кассового узла" placeholder="например: операционист кассового узла">
-    <label>Ключевой процесс подразделения</label>
-    <input id="f-process" value="приёмка платёжных поручений юридических лиц" placeholder="например: приёмка платёжных поручений">
-    <label>Игровая ситуация (кейс)</label>
-    <textarea id="f-case" placeholder="Опишите рабочую ситуацию, которую имитирует игра">Утро понедельника: несколько клиентов у кассы, у каждого свой набор документов. Новичок учится принимать и проверять документы, не задерживая очередь</textarea>
-    <div class="hint">Чем конкретнее ситуация — тем точнее игра. Обезличенные данные: без имён, счетов и реквизитов.</div>
-  </div>
-
-  <div class="card">
-    <label>Промт для агента OpenCode</label>
-    <pre id="out" aria-live="polite"></pre>
-    <div class="legend">
-      <span class="slot-role">роль сотрудника</span>
-      <span class="slot-process">ключевой процесс</span>
-      <span class="slot-case">игровая ситуация</span>
-    </div>
-    <div class="row">
-      <button class="primary" onclick="copy()">Скопировать промт</button>
-    </div>
-    <div class="note">Промт обновляется автоматически при каждом изменении поля. Действие в OpenCode: открыть папку проекта, выбрать лёгкую модель (DeepSeek V4.1 Flash), вставить промт. Агент сначала покажет план — код появится после утверждения.</div>
-  </div>
+  <div class="brand"><div class="game-logo"></div><small>Агентный кодинг · практикум</small></div>
+  <div class="tabs"><button class="tab active" id="tab-game" onclick="switchTab('game')">Задание 1 · Мини-игра</button><button class="tab" id="tab-skill" onclick="switchTab('skill')">Задание 2 · Skill</button></div>
+  <main class="pane active" id="pane-game">
+    <h1>Конструктор промпта: тренажёр онбординга</h1><div class="sub">Заполните поля — получите готовый промпт для агента в OpenCode. Игра дорабатывается вместе с агентом.</div>
+    <div class="card"><label>Роль сотрудника</label><input id="f-role" value="операционист кассового узла"><label>Ключевой процесс подразделения</label><input id="f-process" value="приёмка платёжных поручений юридических лиц"><label>Игровая ситуация</label><textarea id="f-case">Утро понедельника: несколько клиентов у кассы, у каждого свой набор документов. Новичок учится принимать и проверять документы, не задерживая очередь</textarea><div class="hint">Только обезличенные данные: без имён, счетов и реквизитов.</div></div>
+    <div class="card"><label>Промпт для агента OpenCode</label><pre id="out-game"></pre><div class="legend"><span class="slot-role">роль</span><span class="slot-process">процесс</span><span class="slot-case">ситуация</span></div><div class="row"><button class="primary" onclick="copyPrompt('out-game',this)">Скопировать промпт</button></div><div class="note">Промпт обновляется автоматически. Сначала согласуйте с агентом план.</div></div>
+  </main>
+  <main class="pane" id="pane-skill">
+    <h1>Задание 2: создайте Skill для своей работы</h1><div class="sub">Skill — переносимая папка с инструкцией, которая помогает агенту узнавать повторяющуюся задачу и выполнять её по устойчивому процессу.</div>
+    <div class="warning"><div class="icon">!</div><div><b>Перед промптом и перед ZIP — повторная проверка</b><p>Не вставляйте рабочие документы, ФИО, номера счетов, клиентские или банковские данные, пароли, API-ключи, токены, файлы .env и внутренние конфигурации. Все примеры — вымышленные и обезличенные.</p></div></div>
+    <div class="card definition"><div><h2>Что именно вы создаёте</h2><p class="mini">В центре Skill находится <b>SKILL.md</b>: в метаданных указаны имя и назначение, ниже — порядок работы, проверки и ссылки на дополнительные материалы.</p><div class="flow"><span>задача</span><i>→</i><span>агент находит Skill</span><i>→</i><span>читает SKILL.md</span><i>→</i><span>выполняет и проверяет</span></div></div><div><h3>Skill и MCP Tool</h3><p class="mini"><b>Skill</b> объясняет, как действовать. <b>MCP Tool</b> даёт внешнее действие или данные. В этой работе нужен Skill.</p></div></div>
+    <div class="card"><h2>1. Опишите задачу</h2><div class="grid">
+      <div><label>Идентификатор Skill</label><input id="s-id" value="document-quality-check"><div class="hint">Латиница, строчные буквы и дефисы.</div></div><div><label>Рабочая область</label><input id="s-role" value="проверка качества деловых документов"></div>
+      <div class="wide"><label>Задача, которую решает Skill</label><textarea id="s-task">Помочь сотруднику проверить черновик делового документа перед передачей на согласование и получить список конкретных исправлений</textarea></div>
+      <div><label>Типичный вход</label><textarea id="s-input">Обезличенный текст черновика и указание типа документа</textarea></div><div><label>Ожидаемый результат</label><textarea id="s-output">Структурированный список найденных проблем, приоритет исправления и краткая рекомендация</textarea></div>
+      <div><label>Критерии успешности</label><textarea id="s-criteria">Проверены обязательные разделы; замечания привязаны к фрагментам; нет выдуманных фактов; результат помещается на один экран</textarea></div><div><label>Границы и негативный сценарий</label><textarea id="s-limits">Не переписывать документ целиком, не принимать юридические решения и не запускаться для личной переписки</textarea></div>
+      <div class="wide"><label>Синтетический пример для теста</label><textarea id="s-example">Черновик служебной записки без даты, адресата и следующего шага; все имена и реквизиты вымышлены</textarea></div>
+    </div></div>
+    <div class="card"><h2>2. Передайте промпт агенту</h2><pre id="out-skill"></pre><div class="legend"><span class="slot-id">ID</span><span class="slot-task">задача</span><span class="slot-input">вход</span><span class="slot-output">результат</span><span class="slot-criteria">критерии</span><span class="slot-limits">границы</span></div><div class="row"><button class="primary" onclick="copyPrompt('out-skill',this)">Скопировать промпт</button></div><div class="note">Шаблон включает создание, тесты, отладку и подготовку отдельного ZIP.</div></div>
+    <div class="card"><h2>3. Доведите до работающего результата</h2><div class="steps"><div class="step"><b>Создайте</b><p>Вставьте промпт, согласуйте план и разрешите агенту создать Skill.</p></div><div class="step"><b>Вызовите</b><p>Примените Skill к синтетическому примеру.</p></div><div class="step"><b>Проверьте границы</b><p>Дайте близкую неподходящую задачу.</p></div><div class="step"><b>Докрутите</b><p>Исправляйте описание и шаги до повторяемого результата.</p></div><div class="step"><b>Выгрузите</b><p>Соберите чистую папку Skill и ZIP без служебных файлов.</p></div><div class="step"><b>Перепроверьте</b><p>Откройте ZIP, проверьте состав и безопасность.</p></div></div><h3 style="margin-top:18px">Если Skill работает нестабильно</h3><ul class="checklist"><li>Уточните description: когда Skill нужен и когда не нужен.</li><li>Добавьте проверяемый формат ответа и пример.</li><li>Разделите длинную инструкцию на шаги.</li><li>Повторите позитивный и негативный тест после правки.</li></ul></div>
+    <div class="warning"><div class="icon">!</div><div><b>Финальная проверка перед отправкой</b><p>Распакуйте ZIP. В нём не должно быть .env, ключей, токенов, истории чатов, реальных документов, персональных и клиентских данных. Один ZIP — до 10 МБ.</p></div></div>
+    <div class="card"><h2>4. Сдайте работу</h2><p class="sub" style="margin-bottom:14px">В форме повторите задачу, вход, результат и критерии — они будут сопоставлены с кодом Skill.</p><a class="button primary" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSe_nnugBU2BfuCuuqfqikOCuP6U9KhNJI5ZABVXQW0nGT1mZg/viewform">Открыть форму сдачи ↗</a><div class="note">Для загрузки Google попросит войти в аккаунт — это требование Google Forms.</div></div>
+    <div class="card"><h2>Короткий список источников</h2><div class="sources"><a class="source" target="_blank" rel="noopener" href="https://agentskills.io/specification"><span>Agent Skills</span>Структура папки и SKILL.md</a><a class="source" target="_blank" rel="noopener" href="https://opencode.ai/docs/skills/"><span>OpenCode Skills</span>Хранение и подключение Skill</a><a class="source" target="_blank" rel="noopener" href="https://developers.openai.com/plugins/concepts/skills"><span>OpenAI Skills</span>Инструкции и ресурсы</a></div></div>
+  </main>
 </div>
-
 <script>
-const KEY = 'vtb0112';
-function unlock(){
-  const v = document.getElementById('pass').value.trim().toLowerCase();
-  if(v === KEY){
-    try{ sessionStorage.setItem('vtb_promptlab','1'); }catch(e){}
-    document.getElementById('gate').style.display='none';
-    document.getElementById('app').style.display='block';
-    build();
-  } else {
-    document.getElementById('err').textContent = 'Неверный пароль — проверьте слайд.';
-  }
-}
-document.getElementById('pass').addEventListener('keydown', e => { if(e.key==='Enter') unlock(); });
-try{ if(sessionStorage.getItem('vtb_promptlab')==='1'){
-  document.getElementById('gate').style.display='none';
-  document.getElementById('app').style.display='block';
-}}catch(e){}
-
-const F = id => document.getElementById(id).value.trim();
-function build(){
-  const role = F('f-role') || 'сотрудник подразделения';
-  const proc = F('f-process') || 'ключевой процесс подразделения';
-  const cs   = F('f-case')   || 'типовая рабочая ситуация подразделения';
-  const out=document.getElementById('out');
-  const slot=(value,kind)=>{const s=document.createElement('span');s.className='slot slot-'+kind;s.textContent=value;return s};
-  out.replaceChildren(
-    document.createTextNode('Создай интерактивный браузерный тренажёр онбординга для нового сотрудника.\n\nКОНТЕКСТ\nРоль сотрудника: '),
-    slot(role,'role'), document.createTextNode('.\nКлючевой процесс: '),
-    slot(proc,'process'), document.createTextNode('.\nИгровая ситуация: '),
-    slot(cs,'case'), document.createTextNode('.\n\nЦЕЛЬ\n'+
-      'Новичок должен в игровой форме пройти типовую рабочую ситуацию, принять несколько решений и сразу увидеть понятную обратную связь. Механика важнее декоративных эффектов.\n\n'+
-      'ОБЯЗАТЕЛЬНАЯ МЕХАНИКА\n'+
-      '1. Стартовый экран: роль, задача и короткая инструкция.\n'+
-      '2. Три последовательных раунда по выбранному процессу. В каждом раунде — одна рабочая ситуация и 2–3 намеренно допущенные ошибки или пропуска.\n'+
-      '3. Пользователь отмечает проблемные элементы мышью, затем нажимает «Проверить».\n'+
-      '4. После проверки показывается результат «Найдено X из Y», отмечаются верные находки, пропуски и лишние отметки.\n'+
-      '5. Кнопка перехода к следующему раунду; после третьего — итог и возможность пройти заново.\n'+
-      '6. При каждом новом запуске меняй сочетание ошибок, если это не усложняет реализацию.\n\n'+
-      'ИНТЕРФЕЙС\n'+
-      '— аккуратный деловой интерфейс в тёмно-синей палитре, крупный читаемый текст и явные состояния кнопок;\n'+
-      '— собственный нейтральный знак игры: не копируй логотипы компаний и банков;\n'+
-      '— допустимы CSS-анимации появления карточки или документа, но игра должна оставаться понятной без анимации;\n'+
-      '— адаптация под экран ноутбука; мобильная версия желательна, но не обязательна.\n\n'+
-      'ТЕХНИЧЕСКИЕ ГРАНИЦЫ\n'+
-      '— создай один файл index.html с CSS и JavaScript внутри;\n'+
-      '— без сборки, npm, фреймворков, внешних API, загрузки библиотек и сетевых запросов;\n'+
-      '— файл открывается двойным кликом и полностью работает локально;\n'+
-      '— изолируй JavaScript в IIFE или модуле и не объявляй глобальные функции/переменные с именами встроенных свойств браузера: top, name, status, location;\n'+
-      '— используй только вымышленные обезличенные данные; не добавляй реальные ФИО, счета и реквизиты;\n'+
-      '— если деталей не хватает, прими разумное учебное допущение и продолжай без дополнительных вопросов.\n\n'+
-      'КРИТЕРИИ ПРИЁМКИ\n'+
-      '— index.html открывается в реальном браузере без ошибок в консоли, стартовый экран и кнопка запуска видны;\n'+
-      '— доступны три раунда, проверка кликов, подсчёт X из Y, переход вперёд и повторный запуск;\n'+
-      '— нельзя перейти к следующему раунду до проверки текущего;\n'+
-      '— все интерактивные элементы работают мышью;\n'+
-      '— в коде нет заглушек TODO и неработающих кнопок.\n\n'+
-      'ПОРЯДОК РАБОТЫ\n'+
-      'Сначала покажи короткий план из 5–7 пунктов и перечисли принятые допущения. Остановись и дождись ответа «да». После подтверждения создай index.html, открой его в браузере, проверь отсутствие ошибок в консоли и пройди основной игровой цикл от старта до итога. Если браузер недоступен, всё равно проверь синтаксис и отдельно исключи конфликты с window.top/window.name/window.status/window.location. Затем сообщи, как запустить результат.')
-  );
-}
-['f-role','f-process','f-case'].forEach(id =>
-  document.getElementById(id).addEventListener('input', build));
-function copy(){
-  const t = document.getElementById('out').textContent;
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
-    .then(()=>{ const b=document.querySelector('.primary'); b.textContent='Скопировано ✓';
-      setTimeout(()=>b.textContent='Скопировать промт',1600); })
-    .catch(()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('out'));
-      const s=getSelection(); s.removeAllRanges(); s.addRange(r); });
-}
-build();
+const KEY='vtb0112',byId=id=>document.getElementById(id),value=id=>byId(id).value.trim();
+const slot=(text,kind)=>{const n=document.createElement('span');n.className='slot slot-'+kind;n.textContent=text;return n};
+function unlock(){if(value('pass').toLowerCase()===KEY){try{sessionStorage.setItem('vtb_promptlab','1')}catch(e){}byId('gate').style.display='none';byId('app').style.display='block';init()}else byId('err').textContent='Неверный пароль — проверьте слайд.'}
+byId('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function switchTab(name){document.querySelectorAll('.pane,.tab').forEach(x=>x.classList.remove('active'));byId('pane-'+name).classList.add('active');byId('tab-'+name).classList.add('active');history.replaceState(null,'',name==='skill'?'#skill':'#game');name==='skill'?buildSkill():buildGame()}
+function buildGame(){const role=value('f-role')||'сотрудник подразделения',proc=value('f-process')||'ключевой процесс',scene=value('f-case')||'типовая ситуация';byId('out-game').replaceChildren(document.createTextNode('Создай интерактивный браузерный тренажёр онбординга.\n\nКОНТЕКСТ\nРоль: '),slot(role,'role'),document.createTextNode('.\nПроцесс: '),slot(proc,'process'),document.createTextNode('.\nСитуация: '),slot(scene,'case'),document.createTextNode('.\n\nМЕХАНИКА\n1. Стартовый экран с задачей.\n2. Три раунда, в каждом 2–3 ошибки или пропуска.\n3. Пользователь отмечает проблемные элементы мышью и нажимает «Проверить».\n4. Покажи «Найдено X из Y», верные находки, пропуски и лишние отметки.\n5. После третьего раунда — итог и повторный запуск.\n6. Документ красиво появляется со стола на весь экран и возвращается после решения.\n\nИНТЕРФЕЙС\n— деловой тёмно-синий стиль, крупный текст, явные состояния;\n— нейтральный знак игры, без копирования логотипов;\n— адаптация под ноутбук.\n\nТЕХНИЧЕСКИ\n— один index.html с CSS и JavaScript;\n— без npm, фреймворков, внешних API и сети;\n— работает локально двойным кликом;\n— изолируй JavaScript, не используй глобальные top, name, status, location;\n— только вымышленные данные.\n\nПРИЁМКА\nРаботают три раунда, клики, X из Y, переход и повторный запуск; до проверки нельзя идти дальше; нет ошибок консоли, TODO и пустых кнопок.\n\nСначала покажи план из 5–7 пунктов и допущения. Дождись «да», затем создай файл, открой в браузере и пройди цикл от старта до итога.'))}
+function buildSkill(){const id=value('s-id')||'my-work-skill',role=value('s-role')||'повторяющаяся рабочая задача',task=value('s-task')||'помочь сотруднику выполнить задачу',input=value('s-input')||'синтетический пример',output=value('s-output')||'проверяемый результат',criteria=value('s-criteria')||'результат проходит проверку',limits=value('s-limits')||'не выходить за границы',example=value('s-example')||'вымышленный пример';byId('out-skill').replaceChildren(document.createTextNode('Помоги создать и проверить переносимый Agent Skill для OpenCode.\n\nКОНТЕКСТ\nИдентификатор: '),slot(id,'id'),document.createTextNode('.\nРабочая область: '),slot(role,'role'),document.createTextNode('.\nЗадача: '),slot(task,'task'),document.createTextNode('.\nТипичный вход: '),slot(input,'input'),document.createTextNode('.\nОжидаемый результат: '),slot(output,'output'),document.createTextNode('.\nКритерии: '),slot(criteria,'criteria'),document.createTextNode('.\nГраницы и негативный сценарий: '),slot(limits,'limits'),document.createTextNode('.\nСинтетический пример: '),slot(example,'case'),document.createTextNode('.\n\nРЕЗУЛЬТАТ\n1. Создай .opencode/skills/'),slot(id,'id'),document.createTextNode('/SKILL.md с YAML frontmatter name: '),slot(id,'id'),document.createTextNode(' и точным description: когда Skill подключать и когда не подключать.\n2. Опиши цель, входы, шаги, формат результата, проверки, границы и обработку недостаточных данных.\n3. Добавь examples/input.md и examples/expected-output.md только с синтетическими данными.\n4. Добавь submission.json с полями skill_id, task, typical_input, expected_output, success_criteria, negative_scenario.\n\nБЕЗОПАСНОСТЬ\nНе помещай в промпт, Skill, примеры, логи и архив реальные ФИО, клиентские/банковские данные, документы, пароли, API-ключи, токены, .env и внутренние конфигурации. Перед упаковкой выполни поиск признаков секретов и персональных данных по всем файлам.\n\nПРОВЕРКА\n1. Сначала покажи план и структуру, дождись моего «да».\n2. Вызови @'),slot(id,'id'),document.createTextNode(' на синтетическом примере и сравни результат с критериями.\n3. Проведи негативный тест на близкой неподходящей задаче.\n4. Если критерий не выполнен, исправь description или инструкцию и повтори оба теста.\n5. Дай краткий протокол проверки.\n\nВЫГРУЗКА\nСобери чистую папку submission/'),slot(id,'id'),document.createTextNode('/ с SKILL.md, examples и submission.json. Не включай .git, .env, кэши, историю чатов, node_modules и файлы вне Skill. Создай ZIP '),slot(id,'id'),document.createTextNode('.zip, покажи путь и список файлов. Ещё раз подтверди отсутствие секретов, персональных, клиентских и банковских данных.'))}
+function copyPrompt(id,button){const text=byId(id).textContent,done=()=>{const old=button.textContent;button.textContent='Скопировано ✓';setTimeout(()=>button.textContent=old,1600)};(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(byId(id));const s=getSelection();s.removeAllRanges();s.addRange(r)})}
+function init(){buildGame();buildSkill();switchTab(location.hash==='#skill'?'skill':'game')}
+['f-role','f-process','f-case'].forEach(id=>byId(id).addEventListener('input',buildGame));['s-id','s-role','s-task','s-input','s-output','s-criteria','s-limits','s-example'].forEach(id=>byId(id).addEventListener('input',buildSkill));
+try{if(sessionStorage.getItem('vtb_promptlab')==='1'){byId('gate').style.display='none';byId('app').style.display='block';init()}}catch(e){}
 </script>
 </body>
 </html>
